@@ -1,9 +1,15 @@
 package http
 
-import "github.com/gin-gonic/gin"
+import (
+	"rest-api-go/internal/adpater/http/handler"
 
-func SetupRouter() *gin.Engine {
+	"github.com/gin-gonic/gin"
+)
+
+func SetupRouter(userHandle *handler.UserHandle) *gin.Engine {
 	r := gin.Default()
+
+
 
 	api := r.Group("/api/v1")
 	{
@@ -12,6 +18,10 @@ func SetupRouter() *gin.Engine {
 				"message": "pong",
 			})
 		})
+		users := api.Group("/users")
+		{
+			users.POST("/", userHandle.Create)
+		}
 
 	}
 

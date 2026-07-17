@@ -3,15 +3,17 @@ package entity
 import (
 	"errors"
 	"strings"
+	"time"
 
 	"github.com/google/uuid"
 )
 
 type User struct {
-	ID       uuid.UUID
-	Name     string
-	Email    string
-	Password string
+	ID        uuid.UUID
+	Name      string
+	Email     string
+	Password  string
+	CreatedAt time.Time
 }
 
 func NewUser(name, email, password string) (*User, error) {
@@ -20,12 +22,12 @@ func NewUser(name, email, password string) (*User, error) {
 	}
 	if email == "" {
 		return nil, errors.New("Email é obrigatório")
-	} else if !strings.Contains(password, "@") {
+	} else if !strings.Contains(email, "@") {
 		return nil, errors.New("Email é inválido")
 	}
 	if len(password) < 8 {
 		return nil, errors.New("Senha menor que 8 caracteres")
 	}
 
-	return &User{Name: name, Email: email, Password: password}, nil
+	return &User{ID: uuid.New(), Name: name, Email: email, Password: password, CreatedAt: time.Now()}, nil
 }
