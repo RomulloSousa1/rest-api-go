@@ -2,11 +2,10 @@ package main
 
 import (
 	"log"
+	"os"
 	httpRouter "rest-api-go/internal/adpater/http"
-	"rest-api-go/internal/adpater/http/handler"
-	"rest-api-go/internal/adpater/repository/postgres"
 	"rest-api-go/internal/infrastructure/database"
-	"rest-api-go/internal/usecase/user"
+	"rest-api-go/internal/usecase"
 
 	"github.com/joho/godotenv"
 )
@@ -16,14 +15,19 @@ func main() {
 		log.Println("Sem arquivo .env definido")
 	}
 
-	db := database.Connect()
+	databaseUrl := os.Getenv("DATABASE_URL")
+	if databaseUrl == "" {
+		log.Fatal("Url Database não definida")
+	}
+
+	database.RunMigrations(databaseUrl)
+
+	db := database.Connect(databaseUrl)
 	defer db.Close()
 
-	userRepo := postgres.NewUserRepository(db)
-	createUserUC := user.NewCreateUserUseCase(userRepo)
-	userHandler := handler.NewUserHandle(createUserUC)
+	container := usecase.NewContainer(db)
 
-	r := httpRouter.SetupRouter(userHandler)
+	r := httpRouter.SetupRouter(container)
 
 	r.Run(":8000")
 }

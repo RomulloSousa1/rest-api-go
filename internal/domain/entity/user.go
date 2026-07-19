@@ -29,5 +29,12 @@ func NewUser(name, email, password string) (*User, error) {
 		return nil, errors.New("Senha menor que 8 caracteres")
 	}
 
-	return &User{ID: uuid.New(), Name: name, Email: email, Password: password, CreatedAt: time.Now()}, nil
+	id, err := uuid.NewV7()
+	if err != nil {
+		return nil, errors.New("Erro ao gerar o id")
+	}
+
+	
+
+	return &User{ID: id, Name: name, Email: email, Password: password}, nil
 }

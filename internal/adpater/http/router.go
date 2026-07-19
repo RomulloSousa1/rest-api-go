@@ -2,14 +2,15 @@ package http
 
 import (
 	"rest-api-go/internal/adpater/http/handler"
+	"rest-api-go/internal/usecase"
 
 	"github.com/gin-gonic/gin"
 )
 
-func SetupRouter(userHandle *handler.UserHandle) *gin.Engine {
+func SetupRouter(container *usecase.Container) *gin.Engine {
 	r := gin.Default()
 
-
+	userHandler := handler.NewUserHandle(container.User)
 
 	api := r.Group("/api/v1")
 	{
@@ -20,9 +21,12 @@ func SetupRouter(userHandle *handler.UserHandle) *gin.Engine {
 		})
 		users := api.Group("/users")
 		{
-			users.POST("/", userHandle.Create)
+			users.POST("/", userHandler.Create)
+			users.GET("/", userHandler.GetAllUser)
+			users.GET("/:id", userHandler.GetUserByID)
+			users.PATCH("/:id", userHandler.UpdateUser)
+			users.DELETE("/:id", userHandler.DeleteUser)
 		}
-
 	}
 
 	return r
