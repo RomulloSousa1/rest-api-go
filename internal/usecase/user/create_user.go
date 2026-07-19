@@ -2,8 +2,9 @@ package user
 
 import (
 	"errors"
-	"rest-api-go/internal/domain/entity"
-	"rest-api-go/internal/domain/repository"
+
+	"github.com/RomulloSousa1/rest-api-go/internal/domain/entity"
+	"github.com/RomulloSousa1/rest-api-go/internal/domain/repository"
 )
 
 type CreateUserUseCase struct {

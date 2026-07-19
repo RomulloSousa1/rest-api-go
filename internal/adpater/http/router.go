@@ -1,8 +1,8 @@
 package http
 
 import (
-	"rest-api-go/internal/adpater/http/handler"
-	"rest-api-go/internal/usecase"
+	"github.com/RomulloSousa1/rest-api-go/internal/adpater/http/handler"
+	"github.com/RomulloSousa1/rest-api-go/internal/usecase"
 
 	"github.com/gin-gonic/gin"
 )

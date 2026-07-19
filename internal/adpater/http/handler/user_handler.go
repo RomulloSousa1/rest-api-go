@@ -3,9 +3,10 @@ package handler
 import (
 	"errors"
 	"net/http"
-	"rest-api-go/internal/adpater/http/dto"
-	"rest-api-go/internal/usecase"
-	"rest-api-go/internal/usecase/user"
+
+	"github.com/RomulloSousa1/rest-api-go/internal/adpater/http/dto"
+	"github.com/RomulloSousa1/rest-api-go/internal/usecase"
+	"github.com/RomulloSousa1/rest-api-go/internal/usecase/user"
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"

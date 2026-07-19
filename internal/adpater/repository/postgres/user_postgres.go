@@ -4,8 +4,9 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
-	"rest-api-go/internal/domain/entity"
-	"rest-api-go/internal/domain/repository"
+
+	"github.com/RomulloSousa1/rest-api-go/internal/domain/entity"
+	"github.com/RomulloSousa1/rest-api-go/internal/domain/repository"
 
 	"github.com/google/uuid"
 )

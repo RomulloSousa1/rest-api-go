@@ -3,9 +3,10 @@ package main
 import (
 	"log"
 	"os"
-	httpRouter "rest-api-go/internal/adpater/http"
-	"rest-api-go/internal/infrastructure/database"
-	"rest-api-go/internal/usecase"
+
+	"github.com/RomulloSousa1/rest-api-go/internal/adpater/http"
+	"github.com/RomulloSousa1/rest-api-go/internal/infrastructure/database"
+	"github.com/RomulloSousa1/rest-api-go/internal/usecase"
 
 	"github.com/joho/godotenv"
 )
@@ -27,7 +28,7 @@ func main() {
 
 	container := usecase.NewContainer(db)
 
-	r := httpRouter.SetupRouter(container)
+	r := http.SetupRouter(container)
 
 	r.Run(":8000")
 }

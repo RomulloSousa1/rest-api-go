@@ -1,7 +1,7 @@
 package user
 
 import (
-	"rest-api-go/internal/domain/repository"
+	"github.com/RomulloSousa1/rest-api-go/internal/domain/repository"
 
 	"github.com/google/uuid"
 )

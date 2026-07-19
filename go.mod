@@ -1,4 +1,4 @@
-module rest-api-go
+module github.com/RomulloSousa1/rest-api-go
 
 go 1.26.5
 

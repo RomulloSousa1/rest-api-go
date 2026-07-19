@@ -2,8 +2,9 @@ package usecase
 
 import (
 	"database/sql"
-	"rest-api-go/internal/adpater/repository/postgres"
-	"rest-api-go/internal/usecase/user"
+
+	"github.com/RomulloSousa1/rest-api-go/internal/adpater/repository/postgres"
+	"github.com/RomulloSousa1/rest-api-go/internal/usecase/user"
 )
 
 type UserUseCases struct {

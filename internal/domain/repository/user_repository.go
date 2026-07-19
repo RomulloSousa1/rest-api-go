@@ -1,7 +1,7 @@
 package repository
 
 import (
-	"rest-api-go/internal/domain/entity"
+	"github.com/RomulloSousa1/rest-api-go/internal/domain/entity"
 
 	"github.com/google/uuid"
 )
